@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои проекты</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg-color: var(--tg-theme-bg-color, #18181b);
+            --text-color: var(--tg-theme-text-color, #ffffff);
+            --hint-color: var(--tg-theme-hint-color, #a1a1aa);
+            --card-bg: var(--tg-theme-secondary-bg-color, #27272a);
+            --btn-color: var(--tg-theme-button-color, #ef4444);
+            --btn-text: var(--tg-theme-button-text-color, #ffffff);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 16px;
+        }
+
+        h1 {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            color: var(--hint-color);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .project-title {
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .project-desc {
+            font-size: 14px;
+            color: var(--hint-color);
+            line-height: 1.4;
+        }
+
+        .project-btn {
+            background-color: var(--btn-color);
+            color: var(--btn-text);
+            border: none;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="greeting">Мои проекты</h1>
+    <div class="subtitle">Выбери интересующий проект ниже</div>
+
+    <!-- Карточка проекта 1 -->
+    <div class="project-card">
+        <div class="project-title">Проект №1</div>
+        <div class="project-desc">Краткое описание проекта, стек технологий или суть разработки.</div>
+        <a href="https://github.com" class="project-btn" target="_blank">Открыть проект</a>
+    </div>
+
+    <!-- Карточка проекта 2 -->
+    <div class="project-card">
+        <div class="project-title">Проект №2</div>
+        <div class="project-desc">Описание второго проекта, скриншоты или ссылка на бота/сайт.</div>
+        <button class="project-btn" onclick="openTelegramLink('https://t.me/durov')">Перейти в канал</button>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand(); // Раскрывает окно на всю высоту
+
+        // Персонализация заголовка, если доступно имя пользователя
+        if (tg.initDataUnsafe?.user?.first_name) {
+            document.getElementById('greeting').innerText = `Привет, ${tg.initDataUnsafe.user.first_name}!`;
+        }
+
+        // Открытие внутренних ссылок Telegram без закрытия клиента
+        function openTelegramLink(url) {
+            tg.openTelegramLink(url);
+        }
+    </script>
+</body>
+</html>
